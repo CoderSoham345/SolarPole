@@ -8,23 +8,23 @@ import { motion, AnimatePresence } from 'motion/react';
 // @ts-ignore
 import logoImg from './assets/images/logo.png';
 
-import { 
-  Sun, 
+import {
+  Sun,
   Moon,
-  ArrowRight, 
-  CheckCircle2, 
-  TrendingUp, 
-  ShieldCheck, 
-  Zap, 
-  Menu, 
-  X, 
-  Compass, 
-  BatteryCharging, 
-  CloudSun, 
-  BarChart3, 
-  Calculator, 
-  Star, 
-  Check, 
+  ArrowRight,
+  CheckCircle2,
+  TrendingUp,
+  ShieldCheck,
+  Zap,
+  Menu,
+  X,
+  Compass,
+  BatteryCharging,
+  CloudSun,
+  BarChart3,
+  Calculator,
+  Star,
+  Check,
   HelpCircle,
   Lightbulb,
   Leaf,
@@ -52,15 +52,15 @@ interface FeatureItem {
 export default function App() {
   // Mobile menu state
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  
+
   // Theme state: Day vs Night mode
   const [isDayMode, setIsDayMode] = useState(false);
-  
+
   // Interactive states
   const [activeTab, setActiveTab] = useState<'summer' | 'winter' | 'spring' | 'autumn'>('summer');
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
-  
+
   // Custom interactive workflow simulator
   const [activeStep, setActiveStep] = useState(0);
 
@@ -169,7 +169,7 @@ export default function App() {
     // 1. Estimate average daily energy consumption in kWh
     // Monthly bill / $0.18 per kWh avg rate / 30 days
     const dailyKwh = (monthlyBill / 0.18) / 30;
-    
+
     // 2. Solar PV sizing factor
     // dailyKwh / (sunlightHours * derating factor 0.8)
     const rawCapacityKw = dailyKwh / (sunlightHours * 0.8);
@@ -182,7 +182,7 @@ export default function App() {
     let baseCost = capacityKw * 2800;
     if (systemType === 'hybrid') baseCost += batteryStorage * 650;
     if (systemType === 'off-grid') baseCost += batteryStorage * 900 + 3000;
-    
+
     // Deduct 30% Federal Solar Tax Credit
     const federalIncentive = baseCost * 0.3;
     const finalCost = baseCost - federalIncentive;
@@ -213,7 +213,7 @@ export default function App() {
 
   return (
     <div className="relative w-full min-h-screen bg-[#060913] text-white overflow-x-hidden">
-      
+
       {/* Dynamic Background Image & Overlay */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         {/* Night Background Image (Back Layer) */}
@@ -228,22 +228,20 @@ export default function App() {
           }`} 
           referrerPolicy="no-referrer"
         /> */}
-        <img 
-  src="https://gen.krea.ai/images/5f356600-153c-4611-b781-83a702d89a98.png"
-  alt="Solar house at night background" 
-  className={`block lg:hidden absolute inset-0 w-full h-full object-cover bg-front ${
-    isDayMode ? "pull-down z-0" : "opacity-100 scale-100 z-10"
-  }`} 
-  referrerPolicy="no-referrer"
-/>
-<img 
-  src="assets/images/solar-night.png"
-  alt="Solar house at night background" 
-  className={`hidden lg:block absolute inset-0 w-full h-full object-cover bg-front ${
-    isDayMode ? "pull-down z-0" : "opacity-100 scale-100 z-10"
-  }`} 
-  referrerPolicy="no-referrer"
-/>
+        <img
+          src="https://gen.krea.ai/images/5f356600-153c-4611-b781-83a702d89a98.png"
+          alt="Solar house at night background"
+          className={`block lg:hidden absolute inset-0 w-full h-full object-cover bg-front ${isDayMode ? "pull-down z-0" : "opacity-100 scale-100 z-10"
+            }`}
+          referrerPolicy="no-referrer"
+        />
+        <img
+          src="/assets/images/solar-night.png"
+          alt="Solar house at night background"
+          className={`absolute inset-0 w-full h-full object-cover bg-front ${isDayMode ? "pull-down z-0" : "opacity-100 scale-100 z-10"
+            }`}
+          referrerPolicy="no-referrer"
+        />
         {/* //change */}
         {/* Day Background Image (Front Layer) */}
         {/* <img 
@@ -255,44 +253,41 @@ export default function App() {
           }`} 
           referrerPolicy="no-referrer"
         /> */}
-        <img 
-  src="https://i.pinimg.com/736x/ea/cc/30/eacc30a4c64e03c37177f8fcae5696b5.jpg"
-  alt="Solar house in daylight background" 
-  className={`block lg:hidden absolute inset-0 w-full h-full object-cover bg-front ${
-    isDayMode ? "opacity-100 scale-100 z-10" : "pull-down z-0"
-  }`} 
-  referrerPolicy="no-referrer"
-/>
-<img 
-  src="assets/images/solar-day.png"
-  alt="Solar house in daylight background" 
-  className={`hidden lg:block absolute inset-0 w-full h-full object-cover bg-front ${
-    isDayMode ? "opacity-100 scale-100 z-10" : "pull-down z-0"
-  }`} 
-  referrerPolicy="no-referrer"
-/>
-        
+        <img
+          src="https://i.pinimg.com/736x/ea/cc/30/eacc30a4c64e03c37177f8fcae5696b5.jpg"
+          alt="Solar house in daylight background"
+          className={`block lg:hidden absolute inset-0 w-full h-full object-cover bg-front ${isDayMode ? "opacity-100 scale-100 z-10" : "pull-down z-0"
+            }`}
+          referrerPolicy="no-referrer"
+        />
+        <img
+          src="/assets/images/solar-day.png"
+          alt="Solar house in daylight background"
+          className={`absolute inset-0 w-full h-full object-cover bg-front ${isDayMode ? "opacity-100 scale-100 z-10" : "pull-down z-0"
+            }`}
+          referrerPolicy="no-referrer"
+        />
+
         {/* Progressive blur overlays */}
         <div className="blur-overlay blur-overlay-top" />
         <div className="blur-overlay blur-overlay-bottom" />
-        
+
         {/* Glowing Orbs */}
         <div className="absolute top-[10%] left-[20%] w-120 h-120 rounded-full bg-amber-500/5 blur-[120px] animate-pulse z-20" style={{ animationDuration: '8s' }} />
         <div className="absolute top-[40%] right-[10%] w-140 h-140 rounded-full bg-amber-600/5 blur-[150px] animate-pulse z-20" style={{ animationDuration: '12s' }} />
         <div className="absolute bottom-[10%] left-[15%] w-100 h-100 rounded-full bg-emerald-500/5 blur-[100px] animate-pulse z-20" style={{ animationDuration: '10s' }} />
-        
+
         {/* Sleek Line Overlay for High Tech Look */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b0a_1px,transparent_1px),linear-gradient(to_bottom,#1e293b0a_1px,transparent_1px)] bg-size-[4rem_4rem] z-30" />
       </div>
 
       {/* Sticky Fixed Navbar */}
-      <nav className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 bg-transparent backdrop-blur-md ${
-        isDayMode 
-          ? "shadow-sm border-b border-amber-500/20" 
-          : "border-b border-white/5"
-      }`}>
+      <nav className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 bg-transparent backdrop-blur-md ${isDayMode
+        ? "shadow-sm border-b border-amber-500/20"
+        : "border-b border-white/5"
+        }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between relative">
-          
+
           {/* Logo & Brand Wordmark */}
           <div className="flex items-center space-x-3 cursor-pointer group z-10" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
             <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.25)] group-hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] group-hover:scale-105 transition-all overflow-hidden p-0.5">
@@ -305,35 +300,31 @@ export default function App() {
 
           {/* Desktop Navigation Links - Centered */}
           <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center space-x-8 text-sm tracking-wide font-medium z-10">
-            <button 
+            <button
               onClick={() => scrollToSection(featuresRef)}
-              className={`cursor-pointer transition-colors ${
-                isDayMode ? "text-slate-700 hover:text-amber-600" : "text-slate-300 hover:text-amber-400"
-              }`}
+              className={`cursor-pointer transition-colors ${isDayMode ? "text-slate-700 hover:text-amber-600" : "text-slate-300 hover:text-amber-400"
+                }`}
             >
               Features
             </button>
-            <button 
+            <button
               onClick={() => scrollToSection(howItWorksRef)}
-              className={`cursor-pointer transition-colors ${
-                isDayMode ? "text-slate-700 hover:text-amber-600" : "text-slate-300 hover:text-amber-400"
-              }`}
+              className={`cursor-pointer transition-colors ${isDayMode ? "text-slate-700 hover:text-amber-600" : "text-slate-300 hover:text-amber-400"
+                }`}
             >
               How It Works
             </button>
-            <button 
+            <button
               onClick={() => scrollToSection(analyticsRef)}
-              className={`cursor-pointer transition-colors ${
-                isDayMode ? "text-slate-700 hover:text-amber-600" : "text-slate-300 hover:text-amber-400"
-              }`}
+              className={`cursor-pointer transition-colors ${isDayMode ? "text-slate-700 hover:text-amber-600" : "text-slate-300 hover:text-amber-400"
+                }`}
             >
               Analytics
             </button>
-            <button 
+            <button
               onClick={() => scrollToSection(testimonialsRef)}
-              className={`cursor-pointer transition-colors ${
-                isDayMode ? "text-slate-700 hover:text-amber-600" : "text-slate-300 hover:text-amber-400"
-              }`}
+              className={`cursor-pointer transition-colors ${isDayMode ? "text-slate-700 hover:text-amber-600" : "text-slate-300 hover:text-amber-400"
+                }`}
             >
               Reviews
             </button>
@@ -341,7 +332,7 @@ export default function App() {
 
           {/* Call-to-Action - Right side */}
           <div className="hidden md:flex items-center z-10">
-            <button 
+            <button
               onClick={() => { window.location.href = '/solar_advanced.html'; }}
               className="relative px-6 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 bg-linear-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-[0_0_15px_rgba(245,158,11,0.3)] hover:shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:scale-[1.03] active:scale-95 cursor-pointer flex items-center space-x-1.5"
             >
@@ -353,11 +344,10 @@ export default function App() {
           {/* Mobile Right Controls (Hamburger only) */}
           <div className="flex md:hidden items-center z-10">
             {/* Mobile hamburger menu toggle */}
-            <button 
+            <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`p-2 transition-colors ${
-                isDayMode ? "text-slate-700 hover:text-slate-950" : "text-slate-400 hover:text-white"
-              }`}
+              className={`p-2 transition-colors ${isDayMode ? "text-slate-700 hover:text-slate-950" : "text-slate-400 hover:text-white"
+                }`}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -371,30 +361,27 @@ export default function App() {
         <div className="pointer-events-auto">
           <button
             onClick={() => setIsDayMode(!isDayMode)}
-            className={`glass-toggle-track shadow-[0_8px_32px_rgba(0,0,0,0.35)] hover:scale-105 active:scale-95 ${
-              isDayMode ? "glass-toggle-track-day" : "glass-toggle-track-night"
-            }`}
+            className={`glass-toggle-track shadow-[0_8px_32px_rgba(0,0,0,0.35)] hover:scale-105 active:scale-95 ${isDayMode ? "glass-toggle-track-day" : "glass-toggle-track-night"
+              }`}
             aria-label="Toggle day and night mode"
           >
             {/* Text label slot inside track */}
-            <span className={`glass-toggle-label ${
-              isDayMode ? "glass-toggle-label-day" : "glass-toggle-label-night"
-            }`}>
+            <span className={`glass-toggle-label ${isDayMode ? "glass-toggle-label-day" : "glass-toggle-label-night"
+              }`}>
               {isDayMode ? "Light" : "Dark"}
             </span>
 
             {/* Glass Bead Knob */}
-            <div 
-              className={`glass-toggle-bead ${
-                isDayMode ? "glass-toggle-bead-day" : "glass-toggle-bead-night"
-              }`}
+            <div
+              className={`glass-toggle-bead ${isDayMode ? "glass-toggle-bead-day" : "glass-toggle-bead-night"
+                }`}
               style={{
                 transform: `translateX(${isDayMode ? "58px" : "0px"})`
               }}
             >
               {/* Gloss Highlight Crescent / Reflection */}
               <div className="glass-toggle-reflection" />
-              
+
               {isDayMode ? (
                 <Sun className="w-5 h-5 text-amber-500 fill-amber-100" />
               ) : (
@@ -408,51 +395,46 @@ export default function App() {
       {/* Mobile Dropdown Navigation menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className={`fixed top-20 left-0 w-full z-30 px-6 py-8 flex flex-col space-y-6 md:hidden backdrop-blur-lg transition-colors duration-300 bg-transparent ${
-              isDayMode 
-                ? "border-b border-amber-500/10 shadow-lg text-slate-950" 
-                : "border-b border-white/5 text-white"
-            }`}
-          >
-            <button 
-              onClick={() => scrollToSection(featuresRef)}
-              className={`text-lg font-medium transition-colors text-left ${
-                isDayMode ? "text-slate-800 hover:text-amber-600" : "text-slate-200 hover:text-amber-400"
+            className={`fixed top-20 left-0 w-full z-30 px-6 py-8 flex flex-col space-y-6 md:hidden backdrop-blur-lg transition-colors duration-300 bg-transparent ${isDayMode
+              ? "border-b border-amber-500/10 shadow-lg text-slate-950"
+              : "border-b border-white/5 text-white"
               }`}
+          >
+            <button
+              onClick={() => scrollToSection(featuresRef)}
+              className={`text-lg font-medium transition-colors text-left ${isDayMode ? "text-slate-800 hover:text-amber-600" : "text-slate-200 hover:text-amber-400"
+                }`}
             >
               Features
             </button>
-            <button 
+            <button
               onClick={() => scrollToSection(howItWorksRef)}
-              className={`text-lg font-medium transition-colors text-left ${
-                isDayMode ? "text-slate-800 hover:text-amber-600" : "text-slate-200 hover:text-amber-400"
-              }`}
+              className={`text-lg font-medium transition-colors text-left ${isDayMode ? "text-slate-800 hover:text-amber-600" : "text-slate-200 hover:text-amber-400"
+                }`}
             >
               How It Works
             </button>
-            <button 
+            <button
               onClick={() => scrollToSection(analyticsRef)}
-              className={`text-lg font-medium transition-colors text-left ${
-                isDayMode ? "text-slate-800 hover:text-amber-600" : "text-slate-200 hover:text-amber-400"
-              }`}
+              className={`text-lg font-medium transition-colors text-left ${isDayMode ? "text-slate-800 hover:text-amber-600" : "text-slate-200 hover:text-amber-400"
+                }`}
             >
               Analytics
             </button>
-            <button 
+            <button
               onClick={() => scrollToSection(testimonialsRef)}
-              className={`text-lg font-medium transition-colors text-left ${
-                isDayMode ? "text-slate-800 hover:text-amber-600" : "text-slate-200 hover:text-amber-400"
-              }`}
+              className={`text-lg font-medium transition-colors text-left ${isDayMode ? "text-slate-800 hover:text-amber-600" : "text-slate-200 hover:text-amber-400"
+                }`}
             >
               Reviews
             </button>
-            
-            <button 
+
+            <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 window.location.href = '/solar_advanced.html';
@@ -498,32 +480,32 @@ export default function App() {
           </span>
         </motion.h1>
 
-        <motion.p 
+        <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-6 sm:mt-8 w-full max-w-3xl mx-auto whitespace-normal wrap-break-word text-center bg-slate-900/25 backdrop-blur-sm border border-slate-800 rounded-full px-6 py-4"
-         // className="mt-6 sm:mt-8 text-slate-400 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl px-2"
+          //className="mt-6 sm:mt-8 w-full max-w-3xl mx-auto whitespace-normal wrap-break-word text-center bg-slate-900/25 backdrop-blur-sm border border-slate-800 rounded-full px-6 py-4"
+          className="mt-6 sm:mt-8 text-slate-400 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl px-2"
         >
           Optimizing industrial solar grids with smart celestial telemetry. Synthesize real-time weather logs, calculate peak efficiency, and automate surplus grid feed commands.
         </motion.p>
 
         {/* Visual Call To Action Elements */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
           className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 w-full px-4"
         >
-          <button 
+          <button
             onClick={() => { window.location.href = '/solar_advanced.html'; }}
             className="w-full sm:w-auto px-8 py-4 rounded-xl bg-linear-to-r from-amber-500 to-yellow-400 hover:from-amber-600 hover:to-yellow-500 text-slate-950 font-semibold text-base shadow-[0_0_20px_rgba(245,158,11,0.35)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center justify-center space-x-2"
           >
             <Calculator className="w-5 h-5 text-slate-950" />
             <span>Launch Solar Calculator</span>
           </button>
-          
-          <button 
+
+          <button
             onClick={() => scrollToSection(featuresRef)}
             className="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900 hover:bg-slate-850 text-white font-medium text-base border border-slate-800 hover:border-slate-700 transition-all cursor-pointer flex items-center justify-center space-x-2"
           >
@@ -533,7 +515,7 @@ export default function App() {
         </motion.div>
 
         {/* Floating Metrics Badge Row */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.5 }}
@@ -560,7 +542,7 @@ export default function App() {
 
       {/* Main Content Sections */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-24 sm:pt-32">
-        
+
         {/* Features Section */}
         <section id="features" ref={featuresRef} className="scroll-mt-24 mb-32">
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -575,7 +557,7 @@ export default function App() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {features.map((feat, idx) => (
-              <div 
+              <div
                 key={idx}
                 className="group relative p-6 rounded-2xl bg-slate-900/40 border border-slate-800/60 hover:border-amber-500/30 transition-all duration-300 hover:shadow-[0_0_30px_rgba(245,158,11,0.05)] overflow-hidden"
               >
@@ -590,7 +572,7 @@ export default function App() {
                   <h3 className="font-semibold text-lg text-slate-200 group-hover:text-white transition-colors">{feat.title}</h3>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-semibold">{feat.metric}</span>
                 </div>
-                
+
                 <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mt-2">{feat.description}</p>
               </div>
             ))}
@@ -599,16 +581,15 @@ export default function App() {
 
         {/* How It Works Section */}
         <section id="how-it-works" ref={howItWorksRef} className="scroll-mt-24 mb-32">
-          <div className={`p-8 sm:p-12 rounded-3xl relative overflow-hidden transition-all duration-300 border ${
-            isDayMode 
-              ? "bg-white/40 backdrop-blur-md border-slate-200 shadow-md" 
-              : "bg-slate-900/30 border-slate-850"
-          }`}>
+          <div className={`p-8 sm:p-12 rounded-3xl relative overflow-hidden transition-all duration-300 border ${isDayMode
+            ? "bg-white/40 backdrop-blur-md border-slate-200 shadow-md"
+            : "bg-slate-900/30 border-slate-850"
+            }`}>
             <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-[80px]" />
             <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-[80px]" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              
+
               {/* Left text description */}
               <div className="lg:col-span-5 text-left">
                 <span className="text-xs font-mono uppercase tracking-[0.25em] text-amber-500 block mb-3">Core Workflow</span>
@@ -626,32 +607,29 @@ export default function App() {
                     { title: "Dynamic Vector Alignment", desc: "System auto-adjusts motorized structural mounts to align photovoltaics at the supreme peak vector." },
                     { title: "Intelligent Grid Dispatch", desc: "Energy distribution is computed instantly. Excess storage is automatically offloaded to the grid when price metrics peak." }
                   ].map((step, idx) => (
-                    <div 
+                    <div
                       key={idx}
                       onClick={() => setActiveStep(idx)}
-                      className={`p-4 rounded-xl border transition-all cursor-pointer ${
-                        isDayMode 
-                          ? (activeStep === idx 
-                              ? 'bg-amber-500/10 border-amber-500/40 shadow-sm' 
-                              : 'bg-white/50 border-slate-200/60 hover:border-slate-300')
-                          : (activeStep === idx 
-                              ? 'bg-amber-500/5 border-amber-500/30' 
-                              : 'bg-slate-950/20 border-slate-850 hover:border-slate-800')
-                      }`}
+                      className={`p-4 rounded-xl border transition-all cursor-pointer ${isDayMode
+                        ? (activeStep === idx
+                          ? 'bg-amber-500/10 border-amber-500/40 shadow-sm'
+                          : 'bg-white/50 border-slate-200/60 hover:border-slate-300')
+                        : (activeStep === idx
+                          ? 'bg-amber-500/5 border-amber-500/30'
+                          : 'bg-slate-950/20 border-slate-850 hover:border-slate-800')
+                        }`}
                     >
                       <div className="flex items-center space-x-3">
-                        <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono font-bold transition-all ${
-                          activeStep === idx 
-                            ? 'bg-amber-400 text-slate-950' 
-                            : (isDayMode ? 'bg-slate-200 text-slate-500' : 'bg-slate-800 text-slate-400')
-                        }`}>
+                        <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono font-bold transition-all ${activeStep === idx
+                          ? 'bg-amber-400 text-slate-950'
+                          : (isDayMode ? 'bg-slate-200 text-slate-500' : 'bg-slate-800 text-slate-400')
+                          }`}>
                           0{idx + 1}
                         </span>
-                        <h4 className={`text-sm font-semibold transition-colors duration-200 ${
-                          activeStep === idx 
-                            ? (isDayMode ? 'text-amber-900 font-bold' : 'text-white') 
-                            : (isDayMode ? 'text-slate-700' : 'text-slate-300')
-                        }`}>{step.title}</h4>
+                        <h4 className={`text-sm font-semibold transition-colors duration-200 ${activeStep === idx
+                          ? (isDayMode ? 'text-amber-900 font-bold' : 'text-white')
+                          : (isDayMode ? 'text-slate-700' : 'text-slate-300')
+                          }`}>{step.title}</h4>
                       </div>
                       {activeStep === idx && (
                         <p className={`text-xs mt-2 ml-9 leading-relaxed transition-colors duration-200 ${isDayMode ? 'text-slate-600' : 'text-slate-400'}`}>{step.desc}</p>
@@ -663,16 +641,14 @@ export default function App() {
 
               {/* Right column interactive simulator */}
               <div className="lg:col-span-7 w-full">
-                <div className={`rounded-2xl p-6 sm:p-8 text-left relative overflow-hidden transition-all duration-300 border ${
-                  isDayMode 
-                    ? "bg-white/80 backdrop-blur-md border-slate-200 shadow-md" 
-                    : "bg-[#03050a] border border-slate-800/80 shadow-2xl"
-                }`}>
-                  
-                  {/* Top Bar for terminal feel */}
-                  <div className={`flex items-center justify-between pb-4 border-b mb-6 transition-colors duration-300 ${
-                    isDayMode ? "border-slate-200" : "border-slate-800/60"
+                <div className={`rounded-2xl p-6 sm:p-8 text-left relative overflow-hidden transition-all duration-300 border ${isDayMode
+                  ? "bg-white/80 backdrop-blur-md border-slate-200 shadow-md"
+                  : "bg-[#03050a] border border-slate-800/80 shadow-2xl"
                   }`}>
+
+                  {/* Top Bar for terminal feel */}
+                  <div className={`flex items-center justify-between pb-4 border-b mb-6 transition-colors duration-300 ${isDayMode ? "border-slate-200" : "border-slate-800/60"
+                    }`}>
                     <div className="flex items-center space-x-2">
                       <div className="w-3 h-3 rounded-full bg-red-500" />
                       <div className="w-3 h-3 rounded-full bg-yellow-500" />
@@ -686,20 +662,18 @@ export default function App() {
 
                   {/* Simulator Area */}
                   <div className="space-y-6 relative">
-                    
+
                     {/* Visualizer Step Graphic */}
-                    <div className={`p-4 rounded-xl font-mono text-xs space-y-3 border transition-colors duration-300 ${
-                      isDayMode 
-                        ? "bg-slate-50/85 border-slate-200 text-slate-700 shadow-inner" 
-                        : "bg-slate-900/60 border-slate-850 text-slate-300"
-                    }`}>
-                      <div className={`flex items-center justify-between text-[11px] pb-2 border-b transition-colors duration-300 ${
-                        isDayMode ? "text-slate-500 border-slate-200" : "text-slate-500 border-slate-850"
+                    <div className={`p-4 rounded-xl font-mono text-xs space-y-3 border transition-colors duration-300 ${isDayMode
+                      ? "bg-slate-50/85 border-slate-200 text-slate-700 shadow-inner"
+                      : "bg-slate-900/60 border-slate-850 text-slate-300"
                       }`}>
+                      <div className={`flex items-center justify-between text-[11px] pb-2 border-b transition-colors duration-300 ${isDayMode ? "text-slate-500 border-slate-200" : "text-slate-500 border-slate-850"
+                        }`}>
                         <span>NODE ID: US-EAST-01</span>
                         <span>LATENCY: 1.2ms</span>
                       </div>
-                      
+
                       {activeStep === 0 && (
                         <div className="space-y-2">
                           <div className="text-amber-400 flex items-center space-x-2">
@@ -739,27 +713,24 @@ export default function App() {
 
                     {/* Interactive diagram representation */}
                     <div className="grid grid-cols-3 gap-2 text-center text-xs font-mono">
-                      <div className={`p-3 rounded-lg border transition-all duration-300 ${
-                        activeStep === 0 
-                          ? (isDayMode ? 'bg-amber-500/15 border-amber-500/40 text-amber-900 font-bold shadow-sm' : 'bg-amber-500/10 border-amber-400/40 text-white font-bold') 
-                          : (isDayMode ? 'bg-white/40 border-slate-200/60 text-slate-400' : 'bg-slate-900/30 border-slate-850 text-slate-500')
-                      }`}>
+                      <div className={`p-3 rounded-lg border transition-all duration-300 ${activeStep === 0
+                        ? (isDayMode ? 'bg-amber-500/15 border-amber-500/40 text-amber-900 font-bold shadow-sm' : 'bg-amber-500/10 border-amber-400/40 text-white font-bold')
+                        : (isDayMode ? 'bg-white/40 border-slate-200/60 text-slate-400' : 'bg-slate-900/30 border-slate-850 text-slate-500')
+                        }`}>
                         <div>☀️ SOLAR</div>
                         <div className={`text-[10px] mt-1 ${isDayMode ? 'text-slate-500 font-medium' : 'text-slate-400'}`}>Ingestion</div>
                       </div>
-                      <div className={`p-3 rounded-lg border transition-all duration-300 ${
-                        activeStep === 1 
-                          ? (isDayMode ? 'bg-yellow-500/15 border-yellow-500/40 text-yellow-900 font-bold shadow-sm' : 'bg-yellow-500/10 border-yellow-400/40 text-white font-bold') 
-                          : (isDayMode ? 'bg-white/40 border-slate-200/60 text-slate-400' : 'bg-slate-900/30 border-slate-850 text-slate-500')
-                      }`}>
+                      <div className={`p-3 rounded-lg border transition-all duration-300 ${activeStep === 1
+                        ? (isDayMode ? 'bg-yellow-500/15 border-yellow-500/40 text-yellow-900 font-bold shadow-sm' : 'bg-yellow-500/10 border-yellow-400/40 text-white font-bold')
+                        : (isDayMode ? 'bg-white/40 border-slate-200/60 text-slate-400' : 'bg-slate-900/30 border-slate-850 text-slate-500')
+                        }`}>
                         <div>⚙ MOTOR</div>
                         <div className={`text-[10px] mt-1 ${isDayMode ? 'text-slate-500 font-medium' : 'text-slate-400'}`}>Zenith Tracking</div>
                       </div>
-                      <div className={`p-3 rounded-lg border transition-all duration-300 ${
-                        activeStep === 2 
-                          ? (isDayMode ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-900 font-bold shadow-sm' : 'bg-emerald-500/10 border-emerald-400/40 text-white font-bold') 
-                          : (isDayMode ? 'bg-white/40 border-slate-200/60 text-slate-400' : 'bg-slate-900/30 border-slate-850 text-slate-500')
-                      }`}>
+                      <div className={`p-3 rounded-lg border transition-all duration-300 ${activeStep === 2
+                        ? (isDayMode ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-900 font-bold shadow-sm' : 'bg-emerald-500/10 border-emerald-400/40 text-white font-bold')
+                        : (isDayMode ? 'bg-white/40 border-slate-200/60 text-slate-400' : 'bg-slate-900/30 border-slate-850 text-slate-500')
+                        }`}>
                         <div>⚡ GRID</div>
                         <div className={`text-[10px] mt-1 ${isDayMode ? 'text-slate-500 font-medium' : 'text-slate-400'}`}>Arbitrage Output</div>
                       </div>
@@ -786,30 +757,27 @@ export default function App() {
             </p>
           </div>
 
-          <div className={`rounded-2xl p-6 sm:p-8 relative overflow-hidden transition-all duration-300 ${
-            isDayMode 
-              ? "bg-white/50 backdrop-blur-md border border-slate-200 shadow-md" 
-              : "bg-[#03050a] border border-slate-850 shadow-2xl"
-          }`}>
-            <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/5 rounded-full blur-[90px]" />
-            
-            {/* Season selection tab bar */}
-            <div className={`flex flex-wrap justify-center sm:justify-start gap-2 mb-8 pb-6 border-b transition-colors duration-300 ${
-              isDayMode ? "border-slate-200/80" : "border-slate-850"
+          <div className={`rounded-2xl p-6 sm:p-8 relative overflow-hidden transition-all duration-300 ${isDayMode
+            ? "bg-white/50 backdrop-blur-md border border-slate-200 shadow-md"
+            : "bg-[#03050a] border border-slate-850 shadow-2xl"
             }`}>
+            <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/5 rounded-full blur-[90px]" />
+
+            {/* Season selection tab bar */}
+            <div className={`flex flex-wrap justify-center sm:justify-start gap-2 mb-8 pb-6 border-b transition-colors duration-300 ${isDayMode ? "border-slate-200/80" : "border-slate-850"
+              }`}>
               {(['summer', 'winter', 'spring', 'autumn'] as const).map((season) => (
                 <button
                   key={season}
                   onClick={() => setActiveTab(season)}
-                  className={`px-5 py-2 rounded-lg font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer ${
-                    isDayMode 
-                      ? (activeTab === season 
-                          ? 'bg-amber-500/20 text-amber-700 border border-amber-500/40 shadow-sm' 
-                          : 'bg-white/60 text-slate-700 hover:text-slate-900 hover:bg-white border border-slate-200/60')
-                      : (activeTab === season 
-                          ? 'bg-amber-500/15 text-amber-400 border border-amber-500/35 shadow-[0_0_15px_rgba(245,158,11,0.15)]' 
-                          : 'bg-slate-900/40 text-slate-400 hover:text-white border border-transparent hover:bg-slate-850')
-                  }`}
+                  className={`px-5 py-2 rounded-lg font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer ${isDayMode
+                    ? (activeTab === season
+                      ? 'bg-amber-500/20 text-amber-700 border border-amber-500/40 shadow-sm'
+                      : 'bg-white/60 text-slate-700 hover:text-slate-900 hover:bg-white border border-slate-200/60')
+                    : (activeTab === season
+                      ? 'bg-amber-500/15 text-amber-400 border border-amber-500/35 shadow-[0_0_15px_rgba(245,158,11,0.15)]'
+                      : 'bg-slate-900/40 text-slate-400 hover:text-white border border-transparent hover:bg-slate-850')
+                    }`}
                 >
                   {season}
                 </button>
@@ -818,11 +786,11 @@ export default function App() {
 
             {/* Core analytics statistics layout */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              
+
               {/* Custom SVG area chart with interactive glowing node paths */}
               <div className="lg:col-span-8 flex flex-col justify-end">
                 <div className="h-64 sm:h-80 w-full relative">
-                  
+
                   {/* Grid Lines background */}
                   <div className="absolute inset-0 flex flex-col justify-between pointer-events-none z-0">
                     {[1, 2, 3, 4, 5].map((idx) => (
@@ -876,34 +844,32 @@ export default function App() {
 
                     {/* Decorative nodes at intervals */}
                     {[
-                      {x: 10, y: 100 - chartData[activeTab].points[0]},
-                      {x: 22, y: 100 - chartData[activeTab].points[1]},
-                      {x: 35, y: 100 - chartData[activeTab].points[2]},
-                      {x: 50, y: 100 - chartData[activeTab].points[3]},
-                      {x: 65, y: 100 - chartData[activeTab].points[4]},
-                      {x: 78, y: 100 - chartData[activeTab].points[5]},
-                      {x: 88, y: 100 - chartData[activeTab].points[6]},
-                      {x: 95, y: 100 - chartData[activeTab].points[7]},
+                      { x: 10, y: 100 - chartData[activeTab].points[0] },
+                      { x: 22, y: 100 - chartData[activeTab].points[1] },
+                      { x: 35, y: 100 - chartData[activeTab].points[2] },
+                      { x: 50, y: 100 - chartData[activeTab].points[3] },
+                      { x: 65, y: 100 - chartData[activeTab].points[4] },
+                      { x: 78, y: 100 - chartData[activeTab].points[5] },
+                      { x: 88, y: 100 - chartData[activeTab].points[6] },
+                      { x: 95, y: 100 - chartData[activeTab].points[7] },
                     ].map((pt, index) => (
                       <circle
                         key={index}
                         cx={pt.x}
                         cy={pt.y}
                         r="2"
-                        className={`transition-all duration-700 ease-in-out ${
-                          isDayMode ? "fill-amber-600 stroke-white stroke-[1px]" : "fill-[#fbbf24] stroke-slate-950 stroke-[1px]"
-                        }`}
+                        className={`transition-all duration-700 ease-in-out ${isDayMode ? "fill-amber-600 stroke-white stroke-[1px]" : "fill-[#fbbf24] stroke-slate-950 stroke-[1px]"
+                          }`}
                       />
                     ))}
                   </svg>
 
                   {/* Custom tooltip helper floating near peak point */}
                   <div className="absolute top-[15%] left-[55%] pointer-events-none z-20">
-                    <div className={`px-2.5 py-1.5 rounded border text-font-mono text-[10px] shadow-lg animate-bounce transition-all duration-300 ${
-                      isDayMode 
-                        ? "bg-white border-amber-500/30 text-amber-800 shadow-sm" 
-                        : "bg-slate-950 border border-amber-500/25 text-white"
-                    }`}>
+                    <div className={`px-2.5 py-1.5 rounded border text-font-mono text-[10px] shadow-lg animate-bounce transition-all duration-300 ${isDayMode
+                      ? "bg-white border-amber-500/30 text-amber-800 shadow-sm"
+                      : "bg-slate-950 border border-amber-500/25 text-white"
+                      }`}>
                       <span className={`${isDayMode ? "text-amber-700" : "text-amber-400"} font-bold`}>Peak Solar Hour</span>
                     </div>
                   </div>
@@ -911,9 +877,8 @@ export default function App() {
                 </div>
 
                 {/* X-Axis labels for daylight curve */}
-                <div className={`flex justify-between items-center px-4 pt-4 text-[10px] font-mono tracking-wider transition-colors duration-300 ${
-                  isDayMode ? "text-slate-600 font-semibold" : "text-slate-500"
-                }`}>
+                <div className={`flex justify-between items-center px-4 pt-4 text-[10px] font-mono tracking-wider transition-colors duration-300 ${isDayMode ? "text-slate-600 font-semibold" : "text-slate-500"
+                  }`}>
                   <span>06:00 AM</span>
                   <span>08:30 AM</span>
                   <span>11:00 AM</span>
@@ -926,9 +891,8 @@ export default function App() {
 
               {/* Right column detailed output breakdown */}
               <div className="lg:col-span-4 flex flex-col justify-center space-y-6">
-                <div className={`p-5 rounded-xl border transition-colors duration-300 ${
-                  isDayMode ? "bg-white/60 border-slate-200/80 shadow-sm" : "bg-slate-900/60 border-slate-850"
-                }`}>
+                <div className={`p-5 rounded-xl border transition-colors duration-300 ${isDayMode ? "bg-white/60 border-slate-200/80 shadow-sm" : "bg-slate-900/60 border-slate-850"
+                  }`}>
                   <div className="text-xs font-mono text-slate-500 mb-1">PEAK POWER GENERATED</div>
                   <div className={`text-3xl font-bold font-mono tracking-tight transition-colors duration-300 ${isDayMode ? "text-slate-900" : "text-white"}`}>{chartData[activeTab].stats.peak}</div>
                   <div className="text-[10px] text-emerald-500 mt-1 font-mono flex items-center">
@@ -937,17 +901,15 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className={`p-5 rounded-xl border transition-colors duration-300 ${
-                  isDayMode ? "bg-white/60 border-slate-200/80 shadow-sm" : "bg-slate-900/60 border-slate-850"
-                }`}>
+                <div className={`p-5 rounded-xl border transition-colors duration-300 ${isDayMode ? "bg-white/60 border-slate-200/80 shadow-sm" : "bg-slate-900/60 border-slate-850"
+                  }`}>
                   <div className="text-xs font-mono text-slate-500 mb-1">TOTAL SYSTEM DAILY YIELD</div>
                   <div className={`text-3xl font-bold font-mono tracking-tight transition-colors duration-300 ${isDayMode ? "text-amber-600" : "text-amber-400"}`}>{chartData[activeTab].stats.total}</div>
                   <div className={`text-[10px] mt-1 transition-colors duration-300 ${isDayMode ? "text-slate-500" : "text-slate-400"}`}>Calculated net generation metric</div>
                 </div>
 
-                <div className={`p-5 rounded-xl border transition-colors duration-300 ${
-                  isDayMode ? "bg-white/60 border-slate-200/80 shadow-sm" : "bg-slate-900/60 border-slate-850"
-                }`}>
+                <div className={`p-5 rounded-xl border transition-colors duration-300 ${isDayMode ? "bg-white/60 border-slate-200/80 shadow-sm" : "bg-slate-900/60 border-slate-850"
+                  }`}>
                   <div className="text-xs font-mono text-slate-500 mb-1">ESTIMATED DAILY UTILITY SAVINGS</div>
                   <div className="text-3xl font-bold font-mono text-emerald-400 tracking-tight">{chartData[activeTab].stats.savings}</div>
                   <div className={`text-[10px] mt-1 transition-colors duration-300 ${isDayMode ? "text-slate-500" : "text-slate-400"}`}>Equivalent regional offset credit rate</div>
@@ -972,7 +934,7 @@ export default function App() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map((test, idx) => (
-              <div 
+              <div
                 key={idx}
                 className="p-6 sm:p-8 rounded-2xl bg-slate-900/25 border border-slate-850 relative flex flex-col justify-between hover:border-slate-800 transition-colors"
               >
@@ -990,8 +952,8 @@ export default function App() {
                 </div>
 
                 <div className="flex items-center space-x-3 pt-6 border-t border-slate-850">
-                  <img 
-                    src={test.avatar} 
+                  <img
+                    src={test.avatar}
                     alt={test.name}
                     referrerPolicy="no-referrer"
                     className="w-10 h-10 rounded-full object-cover border border-slate-800"
@@ -1008,27 +970,23 @@ export default function App() {
 
         {/* Dynamic FAQ / Info segment */}
         <section className="mb-32">
-          <div className={`max-w-4xl mx-auto p-8 sm:p-12 rounded-3xl text-left relative overflow-hidden transition-all duration-300 border ${
-            isDayMode 
-              ? "bg-white/40 backdrop-blur-md border-slate-200 shadow-md" 
-              : "bg-linear-to-tr from-slate-950 to-slate-900 border-slate-850"
-          }`}>
+          <div className={`max-w-4xl mx-auto p-8 sm:p-12 rounded-3xl text-left relative overflow-hidden transition-all duration-300 border ${isDayMode
+            ? "bg-white/40 backdrop-blur-md border-slate-200 shadow-md"
+            : "bg-linear-to-tr from-slate-950 to-slate-900 border-slate-850"
+            }`}>
             <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/5 rounded-full blur-[100px]" />
-            
+
             <div className="flex items-center space-x-3 mb-6">
-              <div className={`p-2.5 rounded-xl transition-colors duration-300 ${
-                isDayMode ? "bg-amber-500/15 text-amber-600" : "bg-amber-500/10 text-amber-400"
-              }`}>
+              <div className={`p-2.5 rounded-xl transition-colors duration-300 ${isDayMode ? "bg-amber-500/15 text-amber-600" : "bg-amber-500/10 text-amber-400"
+                }`}>
                 <Lightbulb className="w-5 h-5" />
               </div>
-              <h3 className={`text-xl sm:text-2xl font-bold tracking-tight transition-colors duration-300 ${
-                isDayMode ? "text-slate-900" : "text-white"
-              }`}>Understanding Solar Energy Arbitrage</h3>
+              <h3 className={`text-xl sm:text-2xl font-bold tracking-tight transition-colors duration-300 ${isDayMode ? "text-slate-900" : "text-white"
+                }`}>Understanding Solar Energy Arbitrage</h3>
             </div>
 
-            <p className={`text-sm leading-relaxed mb-6 transition-colors duration-300 ${
-              isDayMode ? "text-slate-700 font-medium" : "text-slate-400"
-            }`}>
+            <p className={`text-sm leading-relaxed mb-6 transition-colors duration-300 ${isDayMode ? "text-slate-700 font-medium" : "text-slate-400"
+              }`}>
               Most standard systems waste excess generation because the storage cells reach capacity before peak afternoon production stops. SolarPole's V3 integration system links your battery metrics to local grid pricing charts. When the municipality experiences peak loading spikes, SolarPole automatically dispatches surplus reserves back into the grid, turning a traditional solar overhead setup into a profitable micro-utility node.
             </p>
 
@@ -1056,35 +1014,31 @@ export default function App() {
       </main>
 
       {/* Aesthetic Footer */}
-      <footer className={`w-full border-t py-12 px-6 relative z-10 transition-colors duration-300 bg-transparent ${
-        isDayMode 
-          ? "border-slate-200" 
-          : "border-slate-900"
-      }`}>
+      <footer className={`w-full border-t py-12 px-6 relative z-10 transition-colors duration-300 bg-transparent ${isDayMode
+        ? "border-slate-200"
+        : "border-slate-900"
+        }`}>
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center space-x-3">
             <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center overflow-hidden p-0.5 shadow-sm border border-slate-100">
               <img src={logoImg} alt="SolarPole logo" className="w-full h-full object-contain rounded-md" referrerPolicy="no-referrer" />
             </div>
-            <span className={`text-lg font-bold tracking-tight font-sans transition-colors duration-300 ${
-              isDayMode ? "text-slate-900" : "text-white"
-            }`}>
+            <span className={`text-lg font-bold tracking-tight font-sans transition-colors duration-300 ${isDayMode ? "text-slate-900" : "text-white"
+              }`}>
               Solar<span className="text-transparent bg-clip-text bg-linear-to-r from-amber-500 to-yellow-400">Pole</span>
             </span>
           </div>
 
-          <div className={`flex flex-wrap justify-center gap-6 text-xs font-mono transition-colors duration-300 ${
-            isDayMode ? "text-slate-600" : "text-slate-400"
-          }`}>
+          <div className={`flex flex-wrap justify-center gap-6 text-xs font-mono transition-colors duration-300 ${isDayMode ? "text-slate-600" : "text-slate-400"
+            }`}>
             <span className={`cursor-pointer transition-colors ${isDayMode ? "hover:text-amber-600" : "hover:text-white"}`} onClick={() => scrollToSection(featuresRef)}>Features</span>
             <span className={`cursor-pointer transition-colors ${isDayMode ? "hover:text-amber-600" : "hover:text-white"}`} onClick={() => scrollToSection(howItWorksRef)}>How It Works</span>
             <span className={`cursor-pointer transition-colors ${isDayMode ? "hover:text-amber-600" : "hover:text-white"}`} onClick={() => scrollToSection(analyticsRef)}>Analytics</span>
             <span className={`cursor-pointer transition-colors ${isDayMode ? "hover:text-amber-600" : "hover:text-white"}`} onClick={() => scrollToSection(testimonialsRef)}>Reviews</span>
           </div>
 
-          <div className={`text-xs font-mono transition-colors duration-300 ${
-            isDayMode ? "text-slate-400" : "text-slate-500"
-          }`}>
+          <div className={`text-xs font-mono transition-colors duration-300 ${isDayMode ? "text-slate-400" : "text-slate-500"
+            }`}>
             © 2026 SOLARPOLE SYSTEMS INC. • ALL RIGHTS RESERVED
           </div>
         </div>
@@ -1094,9 +1048,9 @@ export default function App() {
       <AnimatePresence>
         {calculatorOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            
+
             {/* Dark glass backdrop overlay */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -1105,14 +1059,14 @@ export default function App() {
             />
 
             {/* Interactive Calculator Container Panel */}
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.95, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 15 }}
               transition={{ type: "spring", duration: 0.5 }}
               className="relative w-full max-w-4xl bg-[#060913] border border-slate-800 rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col z-10"
             >
-              
+
               {/* Modal Top Bar */}
               <div className="p-6 bg-slate-900/60 border-b border-slate-850 flex items-center justify-between">
                 <div className="flex items-center space-x-3">
@@ -1124,8 +1078,8 @@ export default function App() {
                     <p className="text-xs text-slate-400 font-mono">SolarPole V3 Intelligent Algorithms</p>
                   </div>
                 </div>
-                
-                <button 
+
+                <button
                   onClick={() => setCalculatorOpen(false)}
                   className="p-2 rounded-lg bg-slate-850 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
                 >
@@ -1135,9 +1089,9 @@ export default function App() {
 
               {/* Modal Content - Scrollable Form & Outputs */}
               <div className="flex-1 overflow-y-auto p-6 sm:p-8">
-                
+
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  
+
                   {/* Left Column - User input controls */}
                   <div className="lg:col-span-5 space-y-6">
                     <div className="text-xs font-mono uppercase tracking-wider text-amber-500 border-b border-slate-850 pb-2 mb-4">
@@ -1150,12 +1104,12 @@ export default function App() {
                         <span className="text-slate-300">Monthly Electric Bill</span>
                         <span className="text-amber-400 font-bold">${monthlyBill}</span>
                       </div>
-                      <input 
-                        type="range" 
-                        min="50" 
-                        max="800" 
+                      <input
+                        type="range"
+                        min="50"
+                        max="800"
                         step="10"
-                        value={monthlyBill} 
+                        value={monthlyBill}
                         onChange={(e) => setMonthlyBill(Number(e.target.value))}
                         className="w-full accent-amber-500 cursor-pointer h-2 bg-slate-900 rounded-lg appearance-none"
                       />
@@ -1171,12 +1125,12 @@ export default function App() {
                         <span className="text-slate-300">Peak Sun Exposure</span>
                         <span className="text-amber-400 font-bold">{sunlightHours} Hrs/day</span>
                       </div>
-                      <input 
-                        type="range" 
-                        min="2.5" 
-                        max="8" 
+                      <input
+                        type="range"
+                        min="2.5"
+                        max="8"
                         step="0.1"
-                        value={sunlightHours} 
+                        value={sunlightHours}
                         onChange={(e) => setSunlightHours(Number(e.target.value))}
                         className="w-full accent-amber-500 cursor-pointer h-2 bg-slate-900 rounded-lg appearance-none"
                       />
@@ -1192,12 +1146,12 @@ export default function App() {
                         <span className="text-slate-300">Available Roof Space</span>
                         <span className="text-amber-400 font-bold">{roofArea} Sq. Ft.</span>
                       </div>
-                      <input 
-                        type="range" 
-                        min="100" 
-                        max="2000" 
+                      <input
+                        type="range"
+                        min="100"
+                        max="2000"
                         step="50"
-                        value={roofArea} 
+                        value={roofArea}
                         onChange={(e) => setRoofArea(Number(e.target.value))}
                         className="w-full accent-amber-500 cursor-pointer h-2 bg-slate-900 rounded-lg appearance-none"
                       />
@@ -1217,8 +1171,8 @@ export default function App() {
                             type="button"
                             onClick={() => setSystemType(type)}
                             className={`p-2.5 rounded-lg text-[11px] font-mono capitalize border transition-all cursor-pointer
-                              ${systemType === type 
-                                ? 'bg-amber-500/15 border-amber-500/40 text-amber-400' 
+                              ${systemType === type
+                                ? 'bg-amber-500/15 border-amber-500/40 text-amber-400'
                                 : 'bg-slate-900/30 border-slate-850 text-slate-400 hover:text-white'
                               }`}
                           >
@@ -1235,12 +1189,12 @@ export default function App() {
                           <span className="text-slate-300">Battery Reserve Sizing</span>
                           <span className="text-amber-400 font-bold">{batteryStorage} kWh</span>
                         </div>
-                        <input 
-                          type="range" 
-                          min="5" 
-                          max="40" 
+                        <input
+                          type="range"
+                          min="5"
+                          max="40"
                           step="5"
-                          value={batteryStorage} 
+                          value={batteryStorage}
                           onChange={(e) => setBatteryStorage(Number(e.target.value))}
                           className="w-full accent-amber-500 cursor-pointer h-2 bg-slate-900 rounded-lg appearance-none"
                         />
@@ -1308,8 +1262,8 @@ export default function App() {
                       <div className="text-[10px] font-mono text-slate-500 text-left">
                         *Estimates derived on regional averages. Actual rates may fluctuate based on municipal line configurations.
                       </div>
-                      
-                      <button 
+
+                      <button
                         onClick={() => {
                           navigator.clipboard.writeText(`SolarPole System Sizing: Capacity: ${calcResults.capacityKw} kW, Panels: ${calcResults.panelsNeeded}, Cost: $${calcResults.finalCost}, Savings: $${calcResults.annualSavings}/year.`);
                           setCopiedLink(true);
