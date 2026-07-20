@@ -219,7 +219,7 @@ export default function App() {
         {/* Night Background Image (Back Layer) */}
 
         {/* // change */}
-        {/* <img 
+         <img 
         src ="assets/images/solar-night.png"
           //src="https://gen.krea.ai/images/5f356600-153c-4611-b781-83a702d89a98.png" 
           alt="Solar house at night background" 
@@ -227,27 +227,24 @@ export default function App() {
             isDayMode ? "pull-down z-0" : "opacity-100 scale-100 z-10"
           }`} 
           referrerPolicy="no-referrer"
-        /> */}
-        {/* Mobile */}
-        <img
+        /> 
+        {/* <img
           src="https://gen.krea.ai/images/5f356600-153c-4611-b781-83a702d89a98.png"
           alt="Solar house at night background"
           className={`block lg:hidden absolute inset-0 w-full h-full object-cover bg-front ${isDayMode ? "pull-down z-0" : "opacity-100 scale-100 z-10"
             }`}
           referrerPolicy="no-referrer"
         />
-
-        {/* Desktop */}
         <img
           src="/assets/images/solar-night.png"
           alt="Solar house at night background"
-          className={`hidden lg:block absolute inset-0 w-full h-full object-cover bg-front ${isDayMode ? "pull-down z-0" : "opacity-100 scale-100 z-10"
+          className={`absolute inset-0 w-full h-full object-cover bg-front ${isDayMode ? "pull-down z-0" : "opacity-100 scale-100 z-10"
             }`}
           referrerPolicy="no-referrer"
-        />
+        /> */}
         {/* //change */}
         {/* Day Background Image (Front Layer) */}
-        {/* <img 
+         <img 
           //src="https://i.pinimg.com/736x/ea/cc/30/eacc30a4c64e03c37177f8fcae5696b5.jpg" 
           src="assets/images/solar-day.png"
           alt="Solar house in daylight background" 
@@ -255,24 +252,21 @@ export default function App() {
             isDayMode ? "opacity-100 scale-100 z-10" : "pull-down z-0"
           }`} 
           referrerPolicy="no-referrer"
-        /> */}
-        {/* Mobile */}
-        <img
+        /> 
+        {/* <img
           src="https://i.pinimg.com/736x/ea/cc/30/eacc30a4c64e03c37177f8fcae5696b5.jpg"
           alt="Solar house in daylight background"
           className={`block lg:hidden absolute inset-0 w-full h-full object-cover bg-front ${isDayMode ? "opacity-100 scale-100 z-10" : "pull-down z-0"
             }`}
           referrerPolicy="no-referrer"
         />
-
-        {/* Desktop */}
         <img
           src="/assets/images/solar-day.png"
           alt="Solar house in daylight background"
-          className={`hidden lg:block absolute inset-0 w-full h-full object-cover bg-front ${isDayMode ? "opacity-100 scale-100 z-10" : "pull-down z-0"
+          className={`absolute inset-0 w-full h-full object-cover bg-front ${isDayMode ? "opacity-100 scale-100 z-10" : "pull-down z-0"
             }`}
           referrerPolicy="no-referrer"
-        />
+        /> */}
 
         {/* Progressive blur overlays */}
         <div className="blur-overlay blur-overlay-top" />
