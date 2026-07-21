@@ -219,7 +219,7 @@ export default function App() {
         {/* Night Background Image (Back Layer) */}
 
         {/* // change */}
-         <img 
+         {/* <img 
         src ="assets/images/solar-night.png"
           //src="https://gen.krea.ai/images/5f356600-153c-4611-b781-83a702d89a98.png" 
           alt="Solar house at night background" 
@@ -227,7 +227,7 @@ export default function App() {
             isDayMode ? "pull-down z-0" : "opacity-100 scale-100 z-10"
           }`} 
           referrerPolicy="no-referrer"
-        /> 
+        />  */}
         {/* <img
           src="https://gen.krea.ai/images/5f356600-153c-4611-b781-83a702d89a98.png"
           alt="Solar house at night background"
@@ -236,7 +236,7 @@ export default function App() {
           referrerPolicy="no-referrer"
         />
         <img
-          src="/assets/images/solar-night.png"
+          src="https://www.krea.ai/api/img?f=webp&i=https%3A%2F%2Fgen.krea.ai%2Fimages%2F71d667f6-d5cb-483b-9391-5db2c3cf3bb3.png"
           alt="Solar house at night background"
           className={`absolute inset-0 w-full h-full object-cover bg-front ${isDayMode ? "pull-down z-0" : "opacity-100 scale-100 z-10"
             }`}
@@ -244,7 +244,7 @@ export default function App() {
         /> */}
         {/* //change */}
         {/* Day Background Image (Front Layer) */}
-         <img 
+         {/* <img 
           //src="https://i.pinimg.com/736x/ea/cc/30/eacc30a4c64e03c37177f8fcae5696b5.jpg" 
           src="assets/images/solar-day.png"
           alt="Solar house in daylight background" 
@@ -252,7 +252,7 @@ export default function App() {
             isDayMode ? "opacity-100 scale-100 z-10" : "pull-down z-0"
           }`} 
           referrerPolicy="no-referrer"
-        /> 
+        />  */}
         {/* <img
           src="https://i.pinimg.com/736x/ea/cc/30/eacc30a4c64e03c37177f8fcae5696b5.jpg"
           alt="Solar house in daylight background"
@@ -261,13 +261,99 @@ export default function App() {
           referrerPolicy="no-referrer"
         />
         <img
-          src="/assets/images/solar-day.png"
+          src="https://www.krea.ai/api/img?f=webp&i=https%3A%2F%2Fgen.krea.ai%2Fimages%2F32524108-d874-4bf7-a8f8-8a102f75f14c.png"
           alt="Solar house in daylight background"
           className={`absolute inset-0 w-full h-full object-cover bg-front ${isDayMode ? "opacity-100 scale-100 z-10" : "pull-down z-0"
             }`}
           referrerPolicy="no-referrer"
         /> */}
+        {/* Dynamic Background Image & Overlay */}
+<div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
 
+  {/* =========================
+      NIGHT BACKGROUND
+  ========================== */}
+
+  {/* Mobile Night */}
+  <img
+    src="https://gen.krea.ai/images/5f356600-153c-4611-b781-83a702d89a98.png"
+    alt="Solar house at night background"
+    className={`block lg:hidden absolute inset-0 w-full h-full object-cover transition-all duration-700 ${
+      isDayMode
+        ? "opacity-0 scale-105 z-0"
+        : "opacity-100 scale-100 z-10"
+    }`}
+    referrerPolicy="no-referrer"
+  />
+
+  {/* Desktop Night */}
+  <img
+    src="https://www.krea.ai/api/img?f=webp&i=https%3A%2F%2Fgen.krea.ai%2Fimages%2F71d667f6-d5cb-483b-9391-5db2c3cf3bb3.png"
+    alt="Solar house at night background"
+    className={`hidden lg:block absolute inset-0 w-full h-full object-cover transition-all duration-700 ${
+      isDayMode
+        ? "opacity-0 scale-105 z-0"
+        : "opacity-100 scale-100 z-10"
+    }`}
+    referrerPolicy="no-referrer"
+  />
+
+
+
+  {/* =========================
+      DAY BACKGROUND
+  ========================== */}
+
+  {/* Mobile Day */}
+  <img
+    src="https://i.pinimg.com/736x/ea/cc/30/eacc30a4c64e03c37177f8fcae5696b5.jpg"
+    alt="Solar house in daylight background"
+    className={`block lg:hidden absolute inset-0 w-full h-full object-cover transition-all duration-700 ${
+      isDayMode
+        ? "opacity-100 scale-100 z-10"
+        : "opacity-0 scale-105 z-0"
+    }`}
+    referrerPolicy="no-referrer"
+  />
+
+  {/* Desktop Day */}
+  <img
+    src="https://www.krea.ai/api/img?f=webp&i=https%3A%2F%2Fgen.krea.ai%2Fimages%2F32524108-d874-4bf7-a8f8-8a102f75f14c.png"
+    alt="Solar house in daylight background"
+    className={`hidden lg:block absolute inset-0 w-full h-full object-cover transition-all duration-700 ${
+      isDayMode
+        ? "opacity-100 scale-100 z-10"
+        : "opacity-0 scale-105 z-0"
+    }`}
+    referrerPolicy="no-referrer"
+  />
+
+
+
+  {/* Progressive Blur Overlays */}
+  <div className="blur-overlay blur-overlay-top" />
+  <div className="blur-overlay blur-overlay-bottom" />
+
+  {/* Glowing Orbs */}
+  <div
+    className="absolute top-[10%] left-[20%] w-120 h-120 rounded-full bg-amber-500/5 blur-[120px] animate-pulse z-20"
+    style={{ animationDuration: "8s" }}
+  />
+
+  <div
+    className="absolute top-[40%] right-[10%] w-140 h-140 rounded-full bg-amber-600/5 blur-[150px] animate-pulse z-20"
+    style={{ animationDuration: "12s" }}
+  />
+
+  <div
+    className="absolute bottom-[10%] left-[15%] w-100 h-100 rounded-full bg-emerald-500/5 blur-[100px] animate-pulse z-20"
+    style={{ animationDuration: "10s" }}
+  />
+
+  {/* Grid Overlay */}
+  <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b0a_1px,transparent_1px),linear-gradient(to_bottom,#1e293b0a_1px,transparent_1px)] bg-size-[4rem_4rem] z-30" />
+
+</div>
         {/* Progressive blur overlays */}
         <div className="blur-overlay blur-overlay-top" />
         <div className="blur-overlay blur-overlay-bottom" />
