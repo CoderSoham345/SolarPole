@@ -82,14 +82,21 @@ SolarPole gives a **fast, free, data-backed first answer**. It combines satellit
 ### 📄 Reports
 - One-click **PDF report** export (jsPDF + html2canvas)
 
-<!--
-📸 Add screenshots here once you have them, for example:
+
+### 📷 Screenshots
+
+
 
 <p align="center">
-  <img src="docs/screenshots/roof-setup.png" width="48%" alt="Roof setup on satellite map" />
-  <img src="docs/screenshots/financial-analysis.png" width="48%" alt="Financial analysis dashboard" />
+
+  <img src="docs/screenshots/homepage.png" width="48%" alt="homepage" /> 
+  <img src="docs/screenshots/Dashboard.png" width="48%" alt="Dashboard" />
+  <img src="docs/screenshots/solar_panel.png" width="48%"  alt="solarpanel" />
+  <img src="docs/screenshots/Energy and financial analysis.png" width="48%" alt="Financial analysis dashboard" />
+  <img src="docs/screenshots/sidebar.png"  width="48%" alt="sidebar" />
+
 </p>
--->
+
 
 ## 🧠 How It Works
 
